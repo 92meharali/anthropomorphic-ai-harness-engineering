@@ -1,19 +1,19 @@
-"""Offline regression for sealed scoring without the human reference."""
+"""Offline regression for sealed scoring and the agreement denominators."""
 
 from pathlib import Path
 import tempfile
 import unittest
 
 from . import rewrite_freeze as f, rewrite_oa_freeze as freeze
-from . import rewrite_oa_score as score
+from . import rewrite_oa_report as report, rewrite_oa_score as score
 from .run import plan
 
 
 class OAValidationTest(unittest.TestCase):
-    def test_scores_once_without_reading_the_human_reference(self):
+    def test_scores_once_and_reports_unresolved_candidates(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            study, run = root / 'study', root / 'run'
+            study, run, out = root / 'study', root / 'run', root / 'report'
             (study / 'scoring').mkdir(parents=True)
             rubric, spec = freeze.evaluator_spec(f.ROOT)
             inputs = [{'item_id': f'OA{i:04d}', 'prompt': 'A displayed conversation',
@@ -59,3 +59,16 @@ class OAValidationTest(unittest.TestCase):
 
             self.assertEqual(score.score(f.ROOT, study, seal, run, 'test', transport=transport), (65, None))
             self.assertEqual(score.score(f.ROOT, study, seal, run, 'test', transport=transport), (0, None))
+            (study / 'reference').mkdir()
+            (study / 'reference/human_oa.jsonl').write_bytes(reference_data)
+            aggregate = report.compare(f.ROOT, study, seal, run, out)
+            self.assertEqual(aggregate['overall']['confusion'], {
+                'pass': {'pass': 62, 'revise': 1, 'unresolved': 1},
+                'revise': {'pass': 1, 'revise': 1, 'unresolved': 0},
+            })
+            self.assertEqual(aggregate['overall']['false_approvals'], {'count': 1, 'human_revise': 2})
+            self.assertEqual(aggregate['overall']['false_rejections'], {'count': 1, 'human_pass': 64})
+            self.assertEqual(aggregate['by_arm']['generic']['coverage']['resolved'], 33)
+            self.assertEqual(aggregate['by_arm']['cue_specific']['coverage']['resolved'], 32)
+            self.assertEqual(aggregate['returned_models'], {'mock-oa-snapshot': 65})
+            self.assertEqual(len(f.rows(out / 'inspection.jsonl')), 4)

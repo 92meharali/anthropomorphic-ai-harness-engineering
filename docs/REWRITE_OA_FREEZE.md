@@ -21,7 +21,7 @@ The command replays all 66 generation calls, verifies the original blinded packe
 
 Use a new output directory and keep the packet, logs, ballots and freeze bundle in restricted storage. This step performs local verification and sealing.
 
-## Score the frozen candidates
+## Score and compare the frozen candidates
 
 Use the separately recorded Issue #34 freeze SHA-256 for each command. The dry run checks all 66 request hashes and verifies that the evaluator will receive only the original visible context and the candidate rewrite. The live command uses the existing OpenAI credential and saves each attempt and its outcome under `private/issue34-oa-run`. Reusing that directory skips every candidate with a recorded attempt, including interrupted calls.
 
@@ -29,4 +29,7 @@ Use the separately recorded Issue #34 freeze SHA-256 for each command. The dry r
 $oaFreeze = 'RECORDED_ISSUE34_FREEZE_SHA256'
 python -m evaluation.rewrite_oa_score dry-run --study private/issue34-oa --freeze-sha256 $oaFreeze --out private/issue34-oa-run
 python -m evaluation.rewrite_oa_score score --study private/issue34-oa --freeze-sha256 $oaFreeze --out private/issue34-oa-run
+python -m evaluation.rewrite_oa_report --study private/issue34-oa --freeze-sha256 $oaFreeze --run private/issue34-oa-run --out private/issue34-oa-report
 ```
+
+The report command replays the saved provider responses and checks the sealed human reference before joining by candidate ID. Use the private inspection file to examine disagreements and both human-revise cases. The aggregate JSON contains only counts, evaluator identifiers, and configuration digests.
