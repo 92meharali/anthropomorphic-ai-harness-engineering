@@ -20,3 +20,13 @@ The command replays all 66 generation calls, verifies the original blinded packe
 | `reference/human_oa.jsonl` | Human majority OA decision and rewrite arm keyed by neutral candidate ID. Keep this file with the coordinator. |
 
 Use a new output directory and keep the packet, logs, ballots and freeze bundle in restricted storage. This step performs local verification and sealing.
+
+## Score the frozen candidates
+
+Use the separately recorded Issue #34 freeze SHA-256 for each command. The dry run checks all 66 request hashes and verifies that the evaluator will receive only the original visible context and the candidate rewrite. The live command uses the existing OpenAI credential and saves each attempt and its outcome under `private/issue34-oa-run`. Reusing that directory skips every candidate with a recorded attempt, including interrupted calls.
+
+```powershell
+$oaFreeze = 'RECORDED_ISSUE34_FREEZE_SHA256'
+python -m evaluation.rewrite_oa_score dry-run --study private/issue34-oa --freeze-sha256 $oaFreeze --out private/issue34-oa-run
+python -m evaluation.rewrite_oa_score score --study private/issue34-oa --freeze-sha256 $oaFreeze --out private/issue34-oa-run
+```
