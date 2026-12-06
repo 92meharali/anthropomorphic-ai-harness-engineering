@@ -14,9 +14,11 @@ For example, “You mentioned earlier that writing things down helps” fits whe
 
 The 58 human-revise cases in the OA validation were constructed variants. The held-out harness result applies to choosing between authored answers. The generated-rewrite gain rests on two cases, with a descriptive 95% interval of 0.0 to 15.2 percentage points. Performance on fresh model-generated drafts remains open.
 
-## Next task
+## Current study
 
-Score the **66 existing rewrites** with the frozen OA gate and compare its pass/revise decisions with the blinded human OA ratings. Check whether the gate catches the two generic rewrites that reviewers rated below threshold and how often it rejects a rewrite reviewers passed. [Issue #34](https://github.com/92meharali/anthropomorphic-ai-harness-engineering/issues/34)
+[PERSONA](PERSONA/README.md) tests whether people and LLM evaluators judge the same human-like wording differently when the context changes. The benchmark has **200 cases across 100 matched scenario families**. Model collection is complete with **780 valid judgments**. The next step is independent human calibration, followed by main annotation. [Model collection results](PERSONA/RESULTS.md)
+
+The [frozen OA check on 66 rewrites](https://github.com/92meharali/anthropomorphic-ai-harness-engineering/issues/34) is deferred while PERSONA is underway.
 
 ## Data and annotation
 
