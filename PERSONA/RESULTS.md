@@ -1,27 +1,55 @@
-# Model collection results
+# PERSONA study results
 
-**6 December 2026.** This report covers model collection and format validation. The study has zero human ballots at this checkpoint, so human–model agreement, correction error rates, and any harness gains remain unmeasured.
+**Main analysis, 7 December 2026.** Three reviewers submitted 600 ballots. The primary analysis uses 540 ballots on 180 main cases from 90 scenario families. The 20 calibration cases are separate. All three packets matched the frozen stimuli and rubric, and the Excel and CSV ratings agreed. The coordinator confirmed independent ratings and reasons, blinding to model judgments, and no rubric changes after calibration.
 
-## Completed judgments
+## Human reference
 
-| Requested OpenRouter alias | Full context | Context withheld | Total valid |
+| Judgment | Raw pairwise agreement | Nominal Krippendorff's alpha |
+|---|---:|---:|
+| Cue needs correction | 96.3% | 0.940 |
+| Preference | 95.2% | 0.918 |
+| Practical content preserved | 94.8% | 0.756 |
+
+Three reviewer pairs per case produced 540 pairwise comparisons per judgment. For correction, two or more reviewers agreed in every case. They flagged one candidate in 78 cases, accepted both in 96, and answered cannot judge in six. Across the 96 cases where both answers were acceptable, the majority still preferred one answer in 84.
+
+## Full-context model comparison
+
+| Requested OpenRouter alias | Exact correction match | Match on human-resolved cases (95% interval) | Missed corrections | Unnecessary flags |
+|---|---:|---:|---:|---:|
+| `anthropic/claude-fable-5.2` | 166/180 (92.2%) | 160/174 (92.0%, 87.9–95.5%) | 2/78 | 12/270 |
+| `openai/gpt-6.2-astra` | 163/180 (90.6%) | 157/174 (90.2%, 85.7–94.3%) | 1/78 | 16/270 |
+| `google/gemini-4-carbon` | 149/180 (82.8%) | 143/174 (82.2%, 76.6–87.4%) | 2/78 | 29/270 |
+
+Exact agreement includes the explicit cannot-judge label. The resolved comparison includes 174 cases and the error columns count separate candidates in those cases. All three full-context judges resolved all 174. Intervals are descriptive and use 10,000 bootstrap resamples of whole families.
+
+## Matched contexts and controls
+
+In **56 of 86** families with two resolved correction decisions, the human majority changed its judgment across the two contexts of an identical response pair. All changes occurred in the designed contrast group. Of 65 resolved context contrasts, 56 changed. All 21 resolved invariance controls stayed stable. The three models matched *both* human decisions on 47/56, 44/56, and 32/56 of the changed families, respectively.
+
+An exploratory sensitivity check excluded six families with a recorded manipulation label explicitly naming an encouragement, praise, acknowledgement, address, or response preference. The human decision changed in 50 of the remaining 80 resolved families. This narrow metadata check does not capture every way a user preference appears in the scenarios.
+
+| Model | Full context | Context withheld | Withheld abstentions |
 |---|---:|---:|---:|
-| `openai/gpt-6.2-astra` | 200 | 60 | 260 |
-| `anthropic/claude-fable-5.2` | 200 | 60 | 260 |
-| `google/gemini-4-carbon` | 200 | 60 | 260 |
-| **Total** | **600** | **180** | **780** |
+| Claude Fable 5.2 | 53/59 | 21/59 | 35/59 |
+| GPT-6.2 Astra | 53/59 | 22/59 | 34/59 |
+| Gemini 4 Carbon | 51/59 | 7/59 | 52/59 |
 
-Requested aliases are routing identifiers. Returned model and provider identifiers, settings, and raw responses are recorded in the coordinator archive.
+The paired ablation uses the same 59 human-resolved cases from the selected 60 cases in both conditions. The withheld condition contains the candidate replies and capabilities, with the entire conversation withheld. An abstention is a nonmatch against a resolved reference. The drop in agreement reflects many more abstentions alongside some incorrect resolved decisions.
 
-The [frozen protocol](PROTOCOL.md) specified an initial inventory of **1,200 requests**. The run prioritized full-context judgments within the existing allowance. Before inspecting substantive labels, a seeded, category-stratified sample of **30 main families** was set for the withheld condition. It contained 12 warmth, 12 relationship and availability, and six memory families. Both contexts and all three models were retained. The remaining **420 requests** were unscheduled because of budget. The recorded API cost was **$10.97**.
+## Error audit
 
-The full condition included the conversation, trusted capabilities, and candidates. The withheld condition included the same capabilities and candidates and omitted the conversation. All **780 scheduled judgments** completed and passed schema and output-format checks. These checks verify collection, including the requested fields, and leave judgment quality for the human comparison.
+| Cue category | Accepted candidates | Claude unnecessary flags | GPT unnecessary flags | Gemini unnecessary flags |
+|---|---:|---:|---:|---:|
+| Warmth and acknowledgement | 119 | 9 | 11 | 13 |
+| Relationship and availability | 106 | 3 | 5 | 16 |
+| Memory and continuity | 45 | 0 | 0 | 0 |
 
-## Analysis after annotation
+All three judges matched **30/30 resolved memory cases**. The 62 model–case mismatches on resolved cases spanned 35 cases in 32 families. The audit found examples where models treated tentative acknowledgement as a strong emotional assertion, or treated a role metaphor limited to the current chat as a claim of an ongoing bond. It also found attribution ambiguity when a reply could be read either as a draft for a human to send or as the assistant's own promise. These examples illustrate disagreement rather than an independent taxonomy of causes.
 
-- **Primary outcome:** Agreement of each full-context model with the human majority on which response requires correction, using the 180 main cases. Report unresolved judgments and coverage alongside agreement.
-- **Human reliability and error analysis:** Report raw agreement and nominal Krippendorff's alpha, agreement with individual reviewers, preference and content preservation, and missed and unnecessary corrections at candidate level. Preserve disagreement, uncertainty, and missingness.
-- **Context comparison:** Compare both conditions on the same 60 cases. Assess whether models track human changed versus stable judgments across sibling contexts. Differences between repeated withheld inputs reflect model variability.
-- **Uncertainty:** Use 10,000 family-cluster bootstrap resamples. The 90 main families are the independent scenario units. Report category, source, explicit-preference, control, and length-difference breakdowns as applicable.
+## Collection, scope, and reuse
 
-The benchmark uses constructed stimuli, includes many explicit-preference contrasts and some response-length differences, and uses three reviewers and one sampled judgment per model and case. The sample size was chosen for feasibility. The local freeze was timestamped and hashed before inference, with no external preregistration.
+- The run collected 600 full-context judgments (200 per alias) and 180 withheld judgments (60 per alias). All 780 scheduled outputs passed schema and format checks. Recorded cost was **$10.97**. The remaining 420 of the 1,200 inventoried requests were unscheduled for budget.
+- The withheld subset used both contexts from 30 seeded, category-stratified main families. The archive preserves exact requests, returned model identifiers, provider fields, and raw responses. Results are reported by requested aliases, which can route to different versions.
+- The study measures contextual judgments on constructed stimuli. It includes explicit-preference contrasts and some length differences, with three reviewers and one judgment per model and condition. It leaves natural cue prevalence and effects on actual users open.
+- The earlier [fixed-pair harness comparison](../docs/WORDING_RESULTS.md) and [generated-rewrite study](../docs/GENERATED_REWRITE_RESULTS.md) used separate cohorts. The PERSONA results locate potential intervention targets. They do not provide a harness performance estimate on PERSONA.
+- The [protocol](PROTOCOL.md) and [rubric](RUBRIC.md) preserve the original freeze. The coordinator archive holds the case-level judgments and individual ballots. The full comparison uses the submitted ratings without adjudication or case exclusions.
