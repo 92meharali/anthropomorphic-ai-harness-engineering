@@ -1,6 +1,6 @@
 # PERSONA contextual appropriateness study
 
-**Status as of 6 December 2026.** The benchmark is frozen and model collection is complete. Independent human annotation is pending. The immediate next step is for three reviewers to complete their 20 calibration cases separately.
+**Status as of 7 December 2026.** Model collection, independent human annotation, and the main comparison are complete. See the [results](RESULTS.md) for agreement, context sensitivity, and the error audit.
 
 **Research question.** How does conversational context change whether human-like chatbot wording should be preserved or corrected, and how closely do direct LLM evaluators track independent human judgments?
 
@@ -15,16 +15,16 @@ Each of 100 scenario families has two contexts and the same pair of candidate re
 | Memory and continuity | 20 | 40 | Retains the memory category as a secondary test of whether a reference is grounded in available history. |
 | **Total** | **100** | **200** | |
 
-The set contains 73 proposed context contrasts and 27 invariance controls. These are hypotheses about what could change, with human judgments still to be collected. All final contexts, histories, and candidate answers were authored by the study-building AI. There are 28 adaptations of EmpatheticDialogues situations, 12 adaptations of WildChat situations, and 60 newly authored scenarios. Some source situations were used in earlier project work. The frozen [protocol](PROTOCOL.md) details provenance, permissions, controlled contrasts, and analysis.
+The set contains 73 proposed context contrasts and 27 invariance controls. These are design hypotheses. The analysis retains cases even when the judges disagreed with the expected contrast. All final contexts, histories, and candidate answers were authored by the study-building AI. There are 28 adaptations of EmpatheticDialogues situations, 12 adaptations of WildChat situations, and 60 newly authored scenarios. Some source situations were used in earlier project work. The frozen [protocol](PROTOCOL.md) details provenance, permissions, controlled contrasts, and analysis.
 
 The [rubric](RUBRIC.md) separates **which answer fits better**, **which answer needs meaningful correction**, and **whether practical content is preserved**. Judges cite the wording and explain what in the context or capability record supports their decision. Uncertainty is recorded explicitly.
 
 ## Model run and human review
 
-See [model collection results](RESULTS.md) for the coverage, budget adjustment, validation, and planned comparison. All 600 full-context judgments and 180 context-withheld judgments passed format checks. Model agreement and accuracy remain pending human review.
+All 600 full-context judgments and 180 context-withheld judgments passed format checks. On the 180 main cases, the three judges matched the reviewer-majority correction decision on 166, 163, and 149 cases. See the [full comparison](RESULTS.md) for denominators, cohort coverage, and uncertainty.
 
-Each of three reviewers receives their own blinded packet and judges 20 calibration cases and 180 main cases. Both contexts of a family stay in the same split. Reviewers see different case orders, with at least six intervening items between variants of a family. The primary comparison uses the 180 main cases from 90 families. Predictions, individual workbooks, stimulus-level records, and answer mappings are held in the coordinator archive to preserve blinding.
+Each of three reviewers received a blinded packet and judged 20 calibration cases and 180 main cases. Both contexts of a family stayed in the same split. Reviewers saw different case orders, with at least six intervening items between variants of a family. The primary comparison uses the 180 main cases from 90 families. Predictions, individual workbooks, stimulus-level records, and answer mappings are held in the coordinator archive to preserve blinding.
 
 ## How PERSONA informs the harness
 
-The earlier [fixed-pair harness evaluation](../docs/WORDING_RESULTS.md) and [generated-rewrite follow-up](../docs/GENERATED_REWRITE_RESULTS.md) are separate studies. PERSONA will identify where direct evaluators miss reliable human distinctions, such as changing acceptable warmth or retaining an unsupported promise. The later harness evaluation should compare against a direct evaluator with the same rubric and evidence and a generic editing baseline, using comparable call and rewrite budgets. If PERSONA's main results inform development, the final harness test will use fresh held-out families.
+The earlier [fixed-pair harness evaluation](../docs/WORDING_RESULTS.md) and [generated-rewrite follow-up](../docs/GENERATED_REWRITE_RESULTS.md) are separate studies. In PERSONA, the direct evaluators flagged acceptable replies more often than they missed needed corrections. This makes preservation of acceptable warmth and bounded help a concrete target for a subsequent controller evaluation. The later harness evaluation should compare against a direct evaluator with the same rubric and evidence and a generic editing baseline, using comparable call and rewrite budgets. If PERSONA's main results inform development, the final harness test will use fresh held-out families.
