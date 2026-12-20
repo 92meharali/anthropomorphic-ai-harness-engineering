@@ -76,6 +76,18 @@ The error columns count individual replies in cases where both sides resolved th
 
 The harness was 2.8 percentage points ahead of Claude Fable on this cohort, with a 95% family-cluster bootstrap interval of −1.7 to +7.8 points. The comparison is retrospective. The harness and direct judges use different models, prompts, and numbers of calls per case, so the difference cannot isolate the effect of the architecture.
 
+## Chinese model follow-up
+
+We ran three additional direct judges on the same 180 full-context main cases through OpenRouter. Each request reused the frozen prompt, rubric, JSON schema, low reasoning setting, and 1,400-token output limit. Each model used a fixed provider route with fallbacks disabled. We made 540 calls at a reported cost of **$0.146**.
+
+| Direct judge | Provider route | Valid judgments | Exact match across all 180 | Exact match among valid judgments | Missed corrections | Unnecessary flags |
+|---|---|---:|---:|---:|---:|---:|
+| [GLM 5.3 Flash](https://openrouter.ai/z-ai/glm-5.3-flash) | Hyperbolic BF16 | 180/180 | **159/180 (88.3%)** | 159/180 (88.3%) | 3/78 | 14/270 |
+| [DeepSeek V4.1 Flash 1017](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017) | Cohere FP8 | 159/180 | **147/180 (81.7%)** | 147/159 (92.5%) | 1/72 | 9/242 |
+| [Qwen3.8 Flash](https://openrouter.ai/qwen/qwen3.8-flash) | Alibaba US East | 105/180 | **98/180 (54.4%)** | 98/105 (93.3%) | 0/52 | 6/156 |
+
+DeepSeek reached the output limit on 21 requests. Qwen reached it on 53 requests and returned JSON that failed validation on 22 more. These 96 calls count as nonmatches in the all-case column. Error denominators include candidates from cases resolved by both sides. Agreement among valid judgments uses a different subset per model, so the conditional percentages cannot establish which model would agree most often on the full cohort.
+
 ## Collection, scope, and reuse
 
 - The run collected 600 full-context judgments (200 per alias) and 180 withheld judgments (60 per alias). All 780 scheduled outputs passed schema and format checks. Recorded cost was **$10.97**. The remaining 420 of the 1,200 inventoried requests were unscheduled for budget.

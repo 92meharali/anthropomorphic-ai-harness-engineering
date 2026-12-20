@@ -20,6 +20,8 @@ The 58 human-revise cases in the OA validation were constructed variants. The he
 
 The collaborator's harness matched the human majority on **171/180 PERSONA main cases (95.0%)**. It flagged no acceptable replies among cases both sides resolved. It missed five needed corrections and abstained on four cases the reviewers resolved. [Same-case comparison](PERSONA/RESULTS.md#independent-harness-evaluation)
 
+In a follow-up on the same 180 cases, GLM 5.3 Flash matched **159/180 (88.3%)**, DeepSeek V4.1 Flash 1017 matched **147/180 (81.7%)**, and Qwen3.8 Flash matched **98/180 (54.4%)**. Output coverage was a major factor for DeepSeek and Qwen. [Chinese model comparison](PERSONA/RESULTS.md#chinese-model-follow-up)
+
 The [frozen OA check on 66 rewrites](https://github.com/92meharali/anthropomorphic-ai-harness-engineering/issues/34) is deferred while PERSONA is underway.
 
 ## Data and annotation
