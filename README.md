@@ -16,7 +16,9 @@ The 58 human-revise cases in the OA validation were constructed variants. The he
 
 ## Current study
 
-[PERSONA](PERSONA/README.md) tests whether people and LLM evaluators judge the same human-like wording differently when the context changes. The benchmark has **200 cases across 100 matched scenario families**. The main analysis is complete with **780 valid model judgments and 600 human ballots** collected across the full study. The human majority changed its correction decision across contexts in **56 of 86** fully resolved families. [PERSONA results](PERSONA/RESULTS.md)
+[PERSONA](PERSONA/README.md) tests whether people and LLM evaluators judge the same human-like wording differently when the context changes. The benchmark has **200 cases across 100 matched scenario families**. The completed human and direct-judge analyses draw on **780 valid model judgments and 600 human ballots** across the full study. The human majority changed its correction decision across contexts in **56 of 86** fully resolved families. [PERSONA results](PERSONA/RESULTS.md)
+
+The collaborator's independent harness run on the 180 main cases is pending. Its Excel workbook will be the source for the PERSONA harness analysis. [Evaluation scope](PERSONA/README.md#persona-harness-evaluation)
 
 The [frozen OA check on 66 rewrites](https://github.com/92meharali/anthropomorphic-ai-harness-engineering/issues/34) is deferred while PERSONA is underway.
 

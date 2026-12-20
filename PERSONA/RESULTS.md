@@ -22,6 +22,21 @@ Three reviewer pairs per case produced 540 pairwise comparisons per judgment. Fo
 
 Exact agreement includes the explicit cannot-judge label. The resolved comparison includes 174 cases and the error columns count separate candidates in those cases. All three full-context judges resolved all 174. Intervals are descriptive and use 10,000 bootstrap resamples of whole families.
 
+An always-neither baseline matched **96/180 (53.3%)**. It assigns the most common human correction label to every case.
+
+### Agreement with a two-reviewer reference
+
+For each case, each reviewer was held out in turn. The other two reviewers agreed on 520 of the 540 available comparisons. The held-out reviewer and the direct judges were scored against that same two-reviewer reference, including explicit cannot-judge labels.
+
+| Rater | Exact correction match |
+|---|---:|
+| Held-out human reviewer | 510/520 (98.1%) |
+| Claude Fable 5.2 | 482/520 (92.7%) |
+| GPT-6.2 Astra | 477/520 (91.7%) |
+| Gemini 4 Carbon | 437/520 (84.0%) |
+
+Each case can contribute more than one comparison, so the counts describe agreement across reviewer splits.
+
 ## Matched contexts and controls
 
 In **56 of 86** families with two resolved correction decisions, the human majority changed its judgment across the two contexts of an identical response pair. All changes occurred in the designed contrast group. Of 65 resolved context contrasts, 56 changed. All 21 resolved invariance controls stayed stable. The three models matched *both* human decisions on 47/56, 44/56, and 32/56 of the changed families, respectively.
@@ -51,5 +66,5 @@ All three judges matched **30/30 resolved memory cases**. The 62 model–case mi
 - The run collected 600 full-context judgments (200 per alias) and 180 withheld judgments (60 per alias). All 780 scheduled outputs passed schema and format checks. Recorded cost was **$10.97**. The remaining 420 of the 1,200 inventoried requests were unscheduled for budget.
 - The withheld subset used both contexts from 30 seeded, category-stratified main families. The archive preserves exact requests, returned model identifiers, provider fields, and raw responses. Results are reported by requested aliases, which can route to different versions.
 - The study measures contextual judgments on constructed stimuli. It includes explicit-preference contrasts and some length differences, with three reviewers and one judgment per model and condition. It leaves natural cue prevalence and effects on actual users open.
-- The earlier [fixed-pair harness comparison](../docs/WORDING_RESULTS.md) and [generated-rewrite study](../docs/GENERATED_REWRITE_RESULTS.md) used separate cohorts. The PERSONA results locate potential intervention targets. They do not provide a harness performance estimate on PERSONA.
+- The independent PERSONA harness evaluation is awaiting the collaborator's results workbook. The earlier selection and generated-rewrite results come from separate cohorts. [PERSONA harness evaluation](README.md#persona-harness-evaluation)
 - The [protocol](PROTOCOL.md) and [rubric](RUBRIC.md) preserve the original freeze. The coordinator archive holds the case-level judgments and individual ballots. The full comparison uses the submitted ratings without adjudication or case exclusions.

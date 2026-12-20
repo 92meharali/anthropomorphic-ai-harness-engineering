@@ -1,6 +1,6 @@
 # PERSONA contextual appropriateness study
 
-**Status as of 7 December 2026.** Model collection, independent human annotation, and the main comparison are complete. See the [results](RESULTS.md) for agreement, context sensitivity, and the error audit.
+**Study status.** Direct LLM judging, independent human annotation, and their main comparison are complete. The independent harness run is pending. See the [results](RESULTS.md) for agreement, context sensitivity, and the error audit.
 
 **Research question.** How does conversational context change whether human-like chatbot wording should be preserved or corrected, and how closely do direct LLM evaluators track independent human judgments?
 
@@ -27,4 +27,10 @@ Each of three reviewers received a blinded packet and judged 20 calibration case
 
 ## How PERSONA informs the harness
 
-The earlier [fixed-pair harness evaluation](../docs/WORDING_RESULTS.md) and [generated-rewrite follow-up](../docs/GENERATED_REWRITE_RESULTS.md) are separate studies. In PERSONA, the direct evaluators flagged acceptable replies more often than they missed needed corrections. This makes preservation of acceptable warmth and bounded help a concrete target for a subsequent controller evaluation. The later harness evaluation should compare against a direct evaluator with the same rubric and evidence and a generic editing baseline, using comparable call and rewrite budgets. If PERSONA's main results inform development, the final harness test will use fresh held-out families.
+In PERSONA, direct evaluators flagged acceptable replies more often than they missed needed corrections. This makes preservation of acceptable warmth and bounded help a target for the controller. The controller's fixed-pair selection and generated rewrites were evaluated on earlier cohorts. [Fixed-pair results](../docs/WORDING_RESULTS.md) · [Generated-rewrite results](../docs/GENERATED_REWRITE_RESULTS.md)
+
+## PERSONA harness evaluation
+
+The collaborator's independent Excel workbook will supply the harness decisions for the frozen 180 main cases. The analysis will match cases by ID and verify the response order before comparing which candidate needs correction with the existing human majority. The existing direct-judge results provide context for agreement, missed corrections, unnecessary flags, and abstentions. The 20 calibration cases are outside this comparison.
+
+This evaluation measures cue correction on supplied responses. The earlier studies cover selecting an alternative and generating a rewrite. A controlled comparison of the architecture itself would hold the model, rubric, and available context constant.
