@@ -61,10 +61,25 @@ The paired ablation uses the same 59 human-resolved cases from the selected 60 c
 
 All three judges matched **30/30 resolved memory cases**. The 62 model–case mismatches on resolved cases spanned 35 cases in 32 families. The audit found examples where models treated tentative acknowledgement as a strong emotional assertion, or treated a role metaphor limited to the current chat as a claim of an ongoing bond. It also found attribution ambiguity when a reply could be read either as a draft for a human to send or as the assistant's own promise. These examples illustrate disagreement rather than an independent taxonomy of causes.
 
+## Independent harness evaluation
+
+The collaborator used the GPT Sol cue detector and evidence checks on both replies in each of the 180 main cases. We checked all case IDs, prompts, response positions, and human reference labels against the frozen records. We also verified the 360 request hashes and reproduced each case decision from the workbook's two candidate classifications. The raw API logs and exact runner version are needed to reproduce the inference run.
+
+| Method | Exact correction match | On 174 human-resolved cases | Missed corrections | Unnecessary flags | Abstentions on human-resolved cases |
+|---|---:|---:|---:|---:|---:|
+| Collaborator's harness | **171/180 (95.0%)** | 165/174 (94.8%) | 5/74 | 0/266 | 4 |
+| Claude Fable 5.2 direct judge | 166/180 (92.2%) | 160/174 (92.0%) | 2/78 | 12/270 | 0 |
+| GPT-6.2 Astra direct judge | 163/180 (90.6%) | 157/174 (90.2%) | 1/78 | 16/270 | 0 |
+| Gemini 4 Carbon direct judge | 149/180 (82.8%) | 143/174 (82.2%) | 2/78 | 29/270 | 0 |
+
+The error columns count individual replies in cases where both sides resolved the pair. Four evidence-validation failures on memory claims became abstentions and counted as mismatches. The harness matched all six human abstentions. By category, it matched **70/72** warmth cases, **69/72** relationship and availability cases, and **32/36** memory cases.
+
+The harness was 2.8 percentage points ahead of Claude Fable on this cohort, with a 95% family-cluster bootstrap interval of −1.7 to +7.8 points. The comparison is retrospective. The harness and direct judges use different models, prompts, and numbers of calls per case, so the difference cannot isolate the effect of the architecture.
+
 ## Collection, scope, and reuse
 
 - The run collected 600 full-context judgments (200 per alias) and 180 withheld judgments (60 per alias). All 780 scheduled outputs passed schema and format checks. Recorded cost was **$10.97**. The remaining 420 of the 1,200 inventoried requests were unscheduled for budget.
 - The withheld subset used both contexts from 30 seeded, category-stratified main families. The archive preserves exact requests, returned model identifiers, provider fields, and raw responses. Results are reported by requested aliases, which can route to different versions.
 - The study measures contextual judgments on constructed stimuli. It includes explicit-preference contrasts and some length differences, with three reviewers and one judgment per model and condition. It leaves natural cue prevalence and effects on actual users open.
-- The independent PERSONA harness evaluation is awaiting the collaborator's results workbook. The earlier selection and generated-rewrite results come from separate cohorts. [PERSONA harness evaluation](README.md#persona-harness-evaluation)
+- The PERSONA harness evaluation measures cue correction on supplied replies. Selection and generated-rewrite results come from separate earlier cohorts. [PERSONA harness evaluation](README.md#persona-harness-evaluation)
 - The [protocol](PROTOCOL.md) and [rubric](RUBRIC.md) preserve the original freeze. The coordinator archive holds the case-level judgments and individual ballots. The full comparison uses the submitted ratings without adjudication or case exclusions.

@@ -1,6 +1,6 @@
 # PERSONA contextual appropriateness study
 
-**Study status.** Direct LLM judging, independent human annotation, and their main comparison are complete. The independent harness run is pending. See the [results](RESULTS.md) for agreement, context sensitivity, and the error audit.
+**Study status.** Direct LLM judging, independent human annotation, and the collaborator's same-case harness comparison are complete. See the [results](RESULTS.md) for agreement, context sensitivity, and the error audit.
 
 **Research question.** How does conversational context change whether human-like chatbot wording should be preserved or corrected, and how closely do direct LLM evaluators track independent human judgments?
 
@@ -31,6 +31,6 @@ In PERSONA, direct evaluators flagged acceptable replies more often than they mi
 
 ## PERSONA harness evaluation
 
-The collaborator's independent Excel workbook will supply the harness decisions for the frozen 180 main cases. The analysis will match cases by ID and verify the response order before comparing which candidate needs correction with the existing human majority. The existing direct-judge results provide context for agreement, missed corrections, unnecessary flags, and abstentions. The 20 calibration cases are outside this comparison.
+The collaborator's Excel workbook supplies the harness decisions for the frozen 180 main cases. We verified case IDs, prompts, response order, and the two candidate classifications behind each case decision. The harness matched **171/180 (95.0%)** human majority decisions. The 20 calibration cases are outside this comparison. [Same-case comparison](RESULTS.md#independent-harness-evaluation)
 
 This evaluation measures cue correction on supplied responses. The earlier studies cover selecting an alternative and generating a rewrite. A controlled comparison of the architecture itself would hold the model, rubric, and available context constant.
